@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw
+    database: USER_DB_BLUEJAY
+    tables:
+      - name: retail_orders
+        description: "Raw transactional retail order data ingested from CSV"
+        identifier: retail_orders

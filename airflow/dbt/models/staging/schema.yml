@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: stg_retail_orders
+    description: "Cleaned and standardized retail orders from raw source"
+    columns:
+      - name: invoice_no
+        description: "Invoice number, may start with 'C' for cancellations"
+        tests:
+          - not_null
+      - name: stock_code
+        description: "Unique product identifier"
+        tests:
+          - not_null
+      - name: description
+        description: "Product name"
+      - name: quantity
+        description: "Quantity purchased"
+        tests:
+          - not_null
+      - name: invoice_date
+        description: "Date and time of transaction"
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Price per unit"
+        tests:
+          - not_null
+      - name: customer_id
+        description: "Customer identifier"
+      - name: country
+        description: "Customer country"

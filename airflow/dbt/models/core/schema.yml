@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: fact_sales
+    description: "Transactional grain fact table containing sales metrics and cancellations"
+    columns:
+      - name: invoice_no
+        description: "Invoice identifier"
+        tests:
+          - not_null
+      - name: stock_code
+        description: "Product identifier"
+        tests:
+          - not_null
+      - name: invoice_date
+        description: "Exact timestamp of order"
+        tests:
+          - not_null
+      - name: invoice_day
+        description: "Date of the order (extracted from timestamp)"
+        tests:
+          - not_null
+      - name: net_sales
+        description: "Sales amount adjusted for cancellations"
+        tests:
+          - not_null
+      - name: quantity
+        description: "Quantity purchased (positive or negative if canceled)"
+        tests:
+          - not_null
+      - name: is_cancellation
+        description: "Boolean; true if invoice_no starts with 'C'"

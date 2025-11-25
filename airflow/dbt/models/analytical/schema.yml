@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: sales_daily_summary
+    description: "Aggregated sales metrics per day"
+    columns:
+      - name: invoice_day
+        description: "Date of order"
+        tests:
+          - not_null
+      - name: total_sales
+        description: "Total sales per day"
+      - name: total_quantity
+        description: "Total quantity sold per day"
+      - name: number_transactions
+        description: "Number of transactions per day"
